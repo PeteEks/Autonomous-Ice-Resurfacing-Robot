@@ -1,0 +1,17 @@
+﻿services:
+  ros2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ice_resurfacing_ros2
+    network_mode: host
+    stdin_open: true
+    tty: true
+    working_dir: /ros2_ws
+    volumes:
+      - ./src:/ros2_ws/src
+      - ./worlds:/ros2_ws/worlds
+      - ./config:/ros2_ws/config
+      - ./launch:/ros2_ws/launch
+      - ./tests:/ros2_ws/tests
+      - ./docs:/ros2_ws/docs

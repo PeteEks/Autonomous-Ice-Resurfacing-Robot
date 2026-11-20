@@ -1,0 +1,251 @@
+﻿#VRML_SIM R2025a utf8
+
+WorldInfo {
+  basicTimeStep 32
+  contactProperties [
+    ContactProperties {
+      material1 "ice"
+      coulombFriction 0.08
+    }
+  ]
+}
+
+Viewpoint {
+  orientation 1 0 0 -1.5708
+  position 0 43 0
+  fieldOfView 0.85
+}
+
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+
+# Ice surface: 60 m x 30 m
+Solid {
+  translation 0 -0.05 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.78 0.90 0.96
+        roughness 0.25
+        metalness 0
+      }
+      geometry Box {
+        size 60 0.1 30
+      }
+    }
+  ]
+  name "ice_surface"
+  boundingObject Box {
+    size 60 0.1 30
+  }
+}
+
+# Long side boards
+Solid {
+  translation 0 0.6 15.15
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 60.3 1.2 0.3
+      }
+    }
+  ]
+  name "board_left"
+  boundingObject Box {
+    size 60.3 1.2 0.3
+  }
+}
+
+Solid {
+  translation 0 0.6 -15.15
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 60.3 1.2 0.3
+      }
+    }
+  ]
+  name "board_right"
+  boundingObject Box {
+    size 60.3 1.2 0.3
+  }
+}
+
+# End boards
+Solid {
+  translation 30.15 0.6 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 0.3 1.2 30.3
+      }
+    }
+  ]
+  name "board_end_1"
+  boundingObject Box {
+    size 0.3 1.2 30.3
+  }
+}
+
+Solid {
+  translation -30.15 0.6 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 0.3 1.2 30.3
+      }
+    }
+  ]
+  name "board_end_2"
+  boundingObject Box {
+    size 0.3 1.2 30.3
+  }
+}
+
+# Center red line
+Solid {
+  translation 0 0.012 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.05 0.05
+        roughness 1
+      }
+      geometry Box {
+        size 0.18 0.008 30
+      }
+    }
+  ]
+  name "center_line"
+}
+
+# Blue lines
+Solid {
+  translation  -9 0.012 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.05 0.15 0.85
+        roughness 1
+      }
+      geometry Box {
+        size 0.12 0.008 30
+      }
+    }
+  ]
+  name "blue_line_1"
+}
+
+Solid {
+  translation 9 0.012 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.05 0.15 0.85
+        roughness 1
+      }
+      geometry Box {
+        size 0.12 0.008 30
+      }
+    }
+  ]
+  name "blue_line_2"
+}
+
+# Goal lines
+Solid {
+  translation 26 0.012 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.05 0.05
+        roughness 1
+      }
+      geometry Box {
+        size 0.08 0.008 30
+      }
+    }
+  ]
+  name "goal_line_1"
+}
+
+Solid {
+  translation -26 0.012 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.05 0.05
+        roughness 1
+      }
+      geometry Box {
+        size 0.08 0.008 30
+      }
+    }
+  ]
+  name "goal_line_2"
+}
+
+# Center face-off circle
+Solid {
+  translation 0 0.017 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.05 0.05
+        roughness 1
+      }
+      geometry IndexedLineSet {
+        coord Coordinate {
+          point [
+            4.5 0 0,
+            4.16 0 1.72,
+            3.18 0 3.18,
+            1.72 0 4.16,
+            0 0 4.5,
+            -1.72 0 4.16,
+            -3.18 0 3.18,
+            -4.16 0 1.72,
+            -4.5 0 0,
+            -4.16 0 -1.72,
+            -3.18 0 -3.18,
+            -1.72 0 -4.16,
+            0 0 -4.5,
+            1.72 0 -4.16,
+            3.18 0 -3.18,
+            4.16 0 -1.72
+          ]
+        }
+        coordIndex [
+          0 1 2 3 4 5 6 7 8
+          9 10 11 12 13 14 15 0 -1
+        ]
+      }
+    }
+  ]
+  name "center_circle"
+}
+
+# Lighting
+PointLight {
+  location 0 20 0
+  intensity 1.5
+  castShadows TRUE
+}

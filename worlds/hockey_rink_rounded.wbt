@@ -1,0 +1,1024 @@
+﻿#VRML_SIM R2025a utf8
+
+WorldInfo {
+  basicTimeStep 32
+  contactProperties [
+    ContactProperties {
+      material1 "ice"
+      coulombFriction 0.08
+    }
+  ]
+}
+
+Viewpoint {
+  orientation 1 0 0 -1.5708
+  position 0 43 0
+  fieldOfView 0.85
+}
+
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+
+
+# ROUNDED ICE SURFACE: 60 m x 30 m, corner radius 8 m
+Solid {
+  translation 0 -0.05 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.78 0.90 0.96
+        roughness 0.25
+        metalness 0
+      }
+      geometry IndexedFaceSet {
+        coord Coordinate {
+          point [
+            -22 0.05 15,
+             22 0.05 15,
+
+             24.071 0.05 14.727,
+             26 0.05 13.928,
+             27.657 0.05 12.657,
+             28.928 0.05 11,
+             29.727 0.05 9.071,
+             30 0.05 7,
+
+             30 0.05 -7,
+
+             29.727 0.05 -9.071,
+             28.928 0.05 -11,
+             27.657 0.05 -12.657,
+             26 0.05 -13.928,
+             24.071 0.05 -14.727,
+             22 0.05 -15,
+
+            -22 0.05 -15,
+
+            -24.071 0.05 -14.727,
+            -26 0.05 -13.928,
+            -27.657 0.05 -12.657,
+            -28.928 0.05 -11,
+            -29.727 0.05 -9.071,
+            -30 0.05 -7,
+
+            -30 0.05 7,
+
+            -29.727 0.05 9.071,
+            -28.928 0.05 11,
+            -27.657 0.05 12.657,
+            -26 0.05 13.928,
+            -24.071 0.05 14.727
+          ]
+        }
+        coordIndex [
+          0 1 2 3 4 5 6 7 8
+          9 10 11 12 13 14 15
+          16 17 18 19 20 21 22
+          23 24 25 26 27 0 -1
+        ]
+      }
+    }
+  ]
+  name "ice_surface"
+  boundingObject Box {
+    size 60 0.1 30
+  }
+}
+
+
+
+# STRAIGHT SIDE BOARDS
+# Long sides: 44 m each
+
+Solid {
+  translation 0 0.6 15.15
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 44 1.2 0.3
+      }
+    }
+  ]
+  name "board_top"
+  boundingObject Box {
+    size 44 1.2 0.3
+  }
+}
+
+Solid {
+  translation 0 0.6 -15.15
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 44 1.2 0.3
+      }
+    }
+  ]
+  name "board_bottom"
+  boundingObject Box {
+    size 44 1.2 0.3
+  }
+}
+
+# STRAIGHT END BOARDS
+# End sections: 14 m each
+
+Solid {
+  translation 30.15 0.6 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 0.3 1.2 14
+      }
+    }
+  ]
+  name "board_end_right"
+  boundingObject Box {
+    size 0.3 1.2 14
+  }
+}
+
+Solid {
+  translation -30.15 0.6 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 0.3 1.2 14
+      }
+    }
+  ]
+  name "board_end_left"
+  boundingObject Box {
+    size 0.3 1.2 14
+  }
+}
+
+
+# CURVED CORNER BOARDS (generated)
+
+Solid {
+  translation 22.7988 0.6 15.1108
+  rotation 0 1 0 0.098175
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_top_right_1"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation 24.3658 0.6 14.7991
+  rotation 0 1 0 0.294524
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_top_right_2"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation 25.8419 0.6 14.1877
+  rotation 0 1 0 0.490874
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_top_right_3"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation 27.1703 0.6 13.3000
+  rotation 0 1 0 0.687223
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_top_right_4"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation 28.3000 0.6 12.1703
+  rotation 0 1 0 0.883573
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_top_right_5"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation 29.1877 0.6 10.8419
+  rotation 0 1 0 1.079922
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_top_right_6"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation 29.7991 0.6 9.3658
+  rotation 0 1 0 1.276272
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_top_right_7"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation 30.1108 0.6 7.7988
+  rotation 0 1 0 1.472622
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_top_right_8"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation 30.1108 0.6 -7.7988
+  rotation 0 1 0 1.668971
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_bottom_right_1"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation 29.7991 0.6 -9.3658
+  rotation 0 1 0 1.865321
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_bottom_right_2"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation 29.1877 0.6 -10.8419
+  rotation 0 1 0 2.061670
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_bottom_right_3"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation 28.3000 0.6 -12.1703
+  rotation 0 1 0 2.258020
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_bottom_right_4"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation 27.1703 0.6 -13.3000
+  rotation 0 1 0 2.454369
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_bottom_right_5"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation 25.8419 0.6 -14.1877
+  rotation 0 1 0 2.650719
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_bottom_right_6"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation 24.3658 0.6 -14.7991
+  rotation 0 1 0 2.847068
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_bottom_right_7"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation 22.7988 0.6 -15.1108
+  rotation 0 1 0 3.043418
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_bottom_right_8"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation -22.7988 0.6 -15.1108
+  rotation 0 1 0 3.239767
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_bottom_left_1"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation -24.3658 0.6 -14.7991
+  rotation 0 1 0 3.436117
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_bottom_left_2"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation -25.8419 0.6 -14.1877
+  rotation 0 1 0 3.632467
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_bottom_left_3"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation -27.1703 0.6 -13.3000
+  rotation 0 1 0 3.828816
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_bottom_left_4"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation -28.3000 0.6 -12.1703
+  rotation 0 1 0 4.025166
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_bottom_left_5"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation -29.1877 0.6 -10.8419
+  rotation 0 1 0 4.221515
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_bottom_left_6"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation -29.7991 0.6 -9.3658
+  rotation 0 1 0 4.417865
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_bottom_left_7"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation -30.1108 0.6 -7.7988
+  rotation 0 1 0 4.614214
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_bottom_left_8"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation -30.1108 0.6 7.7988
+  rotation 0 1 0 -1.472622
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_top_left_1"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation -29.7991 0.6 9.3658
+  rotation 0 1 0 -1.276272
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_top_left_2"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation -29.1877 0.6 10.8419
+  rotation 0 1 0 -1.079922
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_top_left_3"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation -28.3000 0.6 12.1703
+  rotation 0 1 0 -0.883573
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_top_left_4"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation -27.1703 0.6 13.3000
+  rotation 0 1 0 -0.687223
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_top_left_5"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation -25.8419 0.6 14.1877
+  rotation 0 1 0 -0.490874
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_top_left_6"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation -24.3658 0.6 14.7991
+  rotation 0 1 0 -0.294524
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_top_left_7"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+
+Solid {
+  translation -22.7988 0.6 15.1108
+  rotation 0 1 0 -0.098175
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.92 0.92 0.92
+        roughness 0.8
+      }
+      geometry Box {
+        size 1.6602 1.2 0.3
+      }
+    }
+  ]
+  name "board_curve_top_left_8"
+  boundingObject Box {
+    size 1.6602 1.2 0.3
+  }
+}
+
+# DYNAMIC OBSTACLES
+
+DEF OBSTACLE_1 Solid {
+  translation -12 0.25 4
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0.25 0.05
+        roughness 0.8
+      }
+      geometry Box {
+        size 0.5 0.5 0.5
+      }
+    }
+  ]
+  name "obstacle_1"
+  boundingObject Box {
+    size 0.5 0.5 0.5
+  }
+}
+
+DEF OBSTACLE_2 Solid {
+  translation 13 0.25 -5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0.65 0.05
+        roughness 0.8
+      }
+      geometry Box {
+        size 0.5 0.5 0.5
+      }
+    }
+  ]
+  name "obstacle_2"
+  boundingObject Box {
+    size 0.5 0.5 0.5
+  }
+}
+
+# OBSTACLE MANAGER SUPERVISOR
+
+Robot {
+  name "obstacle_manager"
+  controller "obstacle_manager"
+  supervisor TRUE
+}
+
+# Center red line
+Solid {
+  translation 0 0.012 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.05 0.05
+        roughness 1
+      }
+      geometry Box {
+        size 0.18 0.008 30
+      }
+    }
+  ]
+  name "center_line"
+}
+
+# Blue lines
+Solid {
+  translation  -9 0.012 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.05 0.15 0.85
+        roughness 1
+      }
+      geometry Box {
+        size 0.12 0.008 30
+      }
+    }
+  ]
+  name "blue_line_1"
+}
+
+Solid {
+  translation 9 0.012 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.05 0.15 0.85
+        roughness 1
+      }
+      geometry Box {
+        size 0.12 0.008 30
+      }
+    }
+  ]
+  name "blue_line_2"
+}
+
+# Goal lines
+Solid {
+  translation 26 0.012 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.05 0.05
+        roughness 1
+      }
+      geometry Box {
+        size 0.08 0.008 30
+      }
+    }
+  ]
+  name "goal_line_1"
+}
+
+Solid {
+  translation -26 0.012 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.05 0.05
+        roughness 1
+      }
+      geometry Box {
+        size 0.08 0.008 30
+      }
+    }
+  ]
+  name "goal_line_2"
+}
+
+# Center face-off circle
+Solid {
+  translation 0 0.017 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.05 0.05
+        roughness 1
+      }
+      geometry IndexedLineSet {
+        coord Coordinate {
+          point [
+            4.5 0 0,
+            4.16 0 1.72,
+            3.18 0 3.18,
+            1.72 0 4.16,
+            0 0 4.5,
+            -1.72 0 4.16,
+            -3.18 0 3.18,
+            -4.16 0 1.72,
+            -4.5 0 0,
+            -4.16 0 -1.72,
+            -3.18 0 -3.18,
+            -1.72 0 -4.16,
+            0 0 -4.5,
+            1.72 0 -4.16,
+            3.18 0 -3.18,
+            4.16 0 -1.72
+          ]
+        }
+        coordIndex [
+          0 1 2 3 4 5 6 7 8
+          9 10 11 12 13 14 15 0 -1
+        ]
+      }
+    }
+  ]
+  name "center_circle"
+}
+
+# Lighting
+PointLight {
+  location 0 20 0
+  intensity 1.5
+  castShadows TRUE
+}
