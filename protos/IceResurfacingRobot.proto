@@ -1,0 +1,291 @@
+#VRML_SIM R2025a utf8
+
+PROTO IceResurfacingRobot [
+  field SFVec3f    translation 0 0.05 0
+  field SFRotation rotation 0 1 0 0
+  field SFString   name "ice_resurfacing_robot"
+]
+{
+  Robot {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    controller "ice_resurfacing_controller"
+
+    children [
+
+      # Main chassis
+      Transform {
+        translation 0 0.58 0
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.85 0.12 0.08
+              roughness 0.65
+              metalness 0.1
+            }
+            geometry Box {
+              size 2.35 0.55 1.50
+            }
+          }
+        ]
+      }
+
+      # Cabin
+      Transform {
+        translation 0.20 0.90 0
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.18 0.22 0.27
+              roughness 0.4
+              metalness 0.2
+            }
+            geometry Box {
+              size 1.20 0.14 1.20
+            }
+          }
+        ]
+      }
+
+      # Rear resurfacing attachment
+      Transform {
+        translation 1.32 0.35 0
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.65 0.68 0.72
+              roughness 0.7
+              metalness 0.25
+            }
+            geometry Box {
+              size 0.28 0.22 1.45
+            }
+          }
+        ]
+      }
+
+      # LiDAR housing
+      Transform {
+        translation 0.20 1.03 0
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.12 0.12 0.12
+              roughness 0.5
+            }
+            geometry Cylinder {
+              radius 0.16
+              height 0.06
+            }
+          }
+        ]
+      }
+
+      # 360-degree LiDAR (horizontal scan plane)
+      Lidar {
+        translation 0.20 1.08 0
+        rotation 1 0 0 1.5707963
+        name "lidar"
+        horizontalResolution 360
+        fieldOfView 6.283185
+        numberOfLayers 1
+        minRange 0.25
+        maxRange 15
+      }
+
+      # Left front wheel (vertical wheel in XY plane, spinning around Z)
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          anchor -0.80 0.28 -0.84
+          axis 0 0 1
+        }
+        device [
+          RotationalMotor {
+            name "left_front_motor"
+            maxVelocity 15
+            maxTorque 250
+          }
+          PositionSensor {
+            name "left_front_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation -0.80 0.28 -0.84
+          rotation 0 0 1 1.5707963
+          name "left_front_wheel"
+          contactMaterial "ice"
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.08
+                roughness 0.9
+              }
+              geometry Cylinder {
+                radius 0.28
+                height 0.18
+              }
+            }
+          ]
+          boundingObject Cylinder {
+            radius 0.28
+            height 0.18
+          }
+          physics Physics {
+            density -1
+            mass 6
+          }
+        }
+      }
+
+      # Left rear wheel
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          anchor 0.80 0.28 -0.84
+          axis 0 0 1
+        }
+        device [
+          RotationalMotor {
+            name "left_rear_motor"
+            maxVelocity 15
+            maxTorque 250
+          }
+          PositionSensor {
+            name "left_rear_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation 0.80 0.28 -0.84
+          rotation 0 0 1 1.5707963
+          name "left_rear_wheel"
+          contactMaterial "ice"
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.08
+                roughness 0.9
+              }
+              geometry Cylinder {
+                radius 0.28
+                height 0.18
+              }
+            }
+          ]
+          boundingObject Cylinder {
+            radius 0.28
+            height 0.18
+          }
+          physics Physics {
+            density -1
+            mass 6
+          }
+        }
+      }
+
+      # Right front wheel
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          anchor -0.80 0.28 0.84
+          axis 0 0 1
+        }
+        device [
+          RotationalMotor {
+            name "right_front_motor"
+            maxVelocity 15
+            maxTorque 250
+          }
+          PositionSensor {
+            name "right_front_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation -0.80 0.28 0.84
+          rotation 0 0 1 1.5707963
+          name "right_front_wheel"
+          contactMaterial "ice"
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.08
+                roughness 0.9
+              }
+              geometry Cylinder {
+                radius 0.28
+                height 0.18
+              }
+            }
+          ]
+          boundingObject Cylinder {
+            radius 0.28
+            height 0.18
+          }
+          physics Physics {
+            density -1
+            mass 6
+          }
+        }
+      }
+
+      # Right rear wheel
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          anchor 0.80 0.28 0.84
+          axis 0 0 1
+        }
+        device [
+          RotationalMotor {
+            name "right_rear_motor"
+            maxVelocity 15
+            maxTorque 250
+          }
+          PositionSensor {
+            name "right_rear_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation 0.80 0.28 0.84
+          rotation 0 0 1 1.5707963
+          name "right_rear_wheel"
+          contactMaterial "ice"
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.08 0.08 0.08
+                roughness 0.9
+              }
+              geometry Cylinder {
+                radius 0.28
+                height 0.18
+              }
+            }
+          ]
+          boundingObject Cylinder {
+            radius 0.28
+            height 0.18
+          }
+          physics Physics {
+            density -1
+            mass 6
+          }
+        }
+      }
+    ]
+
+    boundingObject Transform {
+      translation 0 0.58 0
+      children [
+        Box {
+          size 2.35 0.52 1.42
+        }
+      ]
+    }
+
+    physics Physics {
+      density -1
+      mass 240
+      centerOfMass [
+        0 0.42 0
+      ]
+    }
+  }
+}

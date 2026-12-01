@@ -10,21 +10,38 @@ build/
 install/
 log/
 
-# VS Code
+# Editors and operating systems
 .vscode/
-
-# Operating system
+*.wbproj
 .DS_Store
 Thumbs.db
 
-# Temporary files
+# Temporary files and backups
 *.tmp
 *.log
+*.bak*
+*.before_*
+*_before_*
+*_backup*
 
 # Environment variables and secrets
 .env
 .env.*
 !.env.example
 
-# Webots editor preferences
-*.wbproj
+# Local course submission package
+/KOODIT/
+/KOODIT.zip
+
+# Old and test Webots worlds
+/worlds/hockey_rink.wbt
+/worlds/hockey_rink_backup.wbt
+/worlds/hockey_rink_test.wbt
+/worlds/hockey_rink_rounded_before_*.wbt
+/worlds/.hockey_rink_rounded.jpg
+
+# Generated release archives
+/dist/
+
+# Experimental robot models
+/protos/*_test.proto

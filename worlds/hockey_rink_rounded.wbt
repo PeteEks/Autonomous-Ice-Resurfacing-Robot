@@ -1,97 +1,55 @@
-﻿#VRML_SIM R2025a utf8
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "../protos/IceResurfacingRobot.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
 
 WorldInfo {
-  basicTimeStep 32
+  coordinateSystem "NUE"
   contactProperties [
     ContactProperties {
       material1 "ice"
-      coulombFriction 0.08
+      coulombFriction [ 0.1 ]
+      bounce 0
     }
   ]
 }
-
 Viewpoint {
-  orientation 1 0 0 -1.5708
-  position 0 43 0
   fieldOfView 0.85
+  orientation -0.9041230150787017 0.3021256039092906 -0.30212860352413523 1.6714179488046994
+  position -65.2006027664673 44.053527952108155 1.3839383722252254
 }
-
 TexturedBackground {
 }
 TexturedBackgroundLight {
 }
-
-
-# ROUNDED ICE SURFACE: 60 m x 30 m, corner radius 8 m
 Solid {
   translation 0 -0.05 0
   children [
     Shape {
       appearance PBRAppearance {
-        baseColor 0.78 0.90 0.96
+        baseColor 0.78 0.9 0.96
         roughness 0.25
         metalness 0
       }
       geometry IndexedFaceSet {
         coord Coordinate {
           point [
-            -22 0.05 15,
-             22 0.05 15,
-
-             24.071 0.05 14.727,
-             26 0.05 13.928,
-             27.657 0.05 12.657,
-             28.928 0.05 11,
-             29.727 0.05 9.071,
-             30 0.05 7,
-
-             30 0.05 -7,
-
-             29.727 0.05 -9.071,
-             28.928 0.05 -11,
-             27.657 0.05 -12.657,
-             26 0.05 -13.928,
-             24.071 0.05 -14.727,
-             22 0.05 -15,
-
-            -22 0.05 -15,
-
-            -24.071 0.05 -14.727,
-            -26 0.05 -13.928,
-            -27.657 0.05 -12.657,
-            -28.928 0.05 -11,
-            -29.727 0.05 -9.071,
-            -30 0.05 -7,
-
-            -30 0.05 7,
-
-            -29.727 0.05 9.071,
-            -28.928 0.05 11,
-            -27.657 0.05 12.657,
-            -26 0.05 13.928,
-            -24.071 0.05 14.727
+            -22 0.05 15, 22 0.05 15, 24.071 0.05 14.727, 26 0.05 13.928, 27.657 0.05 12.657, 28.928 0.05 11, 29.727 0.05 9.071, 30 0.05 7, 30 0.05 -7, 29.727 0.05 -9.071, 28.928 0.05 -11, 27.657 0.05 -12.657, 26 0.05 -13.928, 24.071 0.05 -14.727, 22 0.05 -15, -22 0.05 -15, -24.071 0.05 -14.727, -26 0.05 -13.928, -27.657 0.05 -12.657, -28.928 0.05 -11, -29.727 0.05 -9.071, -30 0.05 -7, -30 0.05 7, -29.727 0.05 9.071, -28.928 0.05 11, -27.657 0.05 12.657, -26 0.05 13.928, -24.071 0.05 14.727
           ]
         }
         coordIndex [
-          0 1 2 3 4 5 6 7 8
-          9 10 11 12 13 14 15
-          16 17 18 19 20 21 22
-          23 24 25 26 27 0 -1
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 0, -1
         ]
       }
     }
   ]
   name "ice_surface"
+  contactMaterial "ice"
   boundingObject Box {
     size 60 0.1 30
   }
 }
-
-
-
-# STRAIGHT SIDE BOARDS
-# Long sides: 44 m each
-
 Solid {
   translation 0 0.6 15.15
   children [
@@ -110,7 +68,6 @@ Solid {
     size 44 1.2 0.3
   }
 }
-
 Solid {
   translation 0 0.6 -15.15
   children [
@@ -129,10 +86,6 @@ Solid {
     size 44 1.2 0.3
   }
 }
-
-# STRAIGHT END BOARDS
-# End sections: 14 m each
-
 Solid {
   translation 30.15 0.6 0
   children [
@@ -151,7 +104,6 @@ Solid {
     size 0.3 1.2 14
   }
 }
-
 Solid {
   translation -30.15 0.6 0
   children [
@@ -170,10 +122,6 @@ Solid {
     size 0.3 1.2 14
   }
 }
-
-
-# CURVED CORNER BOARDS (generated)
-
 Solid {
   translation 22.7988 0.6 15.1108
   rotation 0 1 0 0.098175
@@ -193,8 +141,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation 24.3658 0.6 14.7991
   rotation 0 1 0 0.294524
@@ -214,8 +160,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation 25.8419 0.6 14.1877
   rotation 0 1 0 0.490874
@@ -235,10 +179,8 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
-  translation 27.1703 0.6 13.3000
+  translation 27.1703 0.6 13.3
   rotation 0 1 0 0.687223
   children [
     Shape {
@@ -256,10 +198,8 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
-  translation 28.3000 0.6 12.1703
+  translation 28.3 0.6 12.1703
   rotation 0 1 0 0.883573
   children [
     Shape {
@@ -277,8 +217,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation 29.1877 0.6 10.8419
   rotation 0 1 0 1.079922
@@ -298,8 +236,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation 29.7991 0.6 9.3658
   rotation 0 1 0 1.276272
@@ -319,8 +255,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation 30.1108 0.6 7.7988
   rotation 0 1 0 1.472622
@@ -340,8 +274,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation 30.1108 0.6 -7.7988
   rotation 0 1 0 1.668971
@@ -361,8 +293,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation 29.7991 0.6 -9.3658
   rotation 0 1 0 1.865321
@@ -382,11 +312,9 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation 29.1877 0.6 -10.8419
-  rotation 0 1 0 2.061670
+  rotation 0 1 0 2.06167
   children [
     Shape {
       appearance PBRAppearance {
@@ -403,11 +331,9 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
-  translation 28.3000 0.6 -12.1703
-  rotation 0 1 0 2.258020
+  translation 28.3 0.6 -12.1703
+  rotation 0 1 0 2.25802
   children [
     Shape {
       appearance PBRAppearance {
@@ -424,10 +350,8 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
-  translation 27.1703 0.6 -13.3000
+  translation 27.1703 0.6 -13.3
   rotation 0 1 0 2.454369
   children [
     Shape {
@@ -445,8 +369,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation 25.8419 0.6 -14.1877
   rotation 0 1 0 2.650719
@@ -466,8 +388,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation 24.3658 0.6 -14.7991
   rotation 0 1 0 2.847068
@@ -487,8 +407,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation 22.7988 0.6 -15.1108
   rotation 0 1 0 3.043418
@@ -508,8 +426,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation -22.7988 0.6 -15.1108
   rotation 0 1 0 3.239767
@@ -529,8 +445,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation -24.3658 0.6 -14.7991
   rotation 0 1 0 3.436117
@@ -550,8 +464,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation -25.8419 0.6 -14.1877
   rotation 0 1 0 3.632467
@@ -571,10 +483,8 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
-  translation -27.1703 0.6 -13.3000
+  translation -27.1703 0.6 -13.3
   rotation 0 1 0 3.828816
   children [
     Shape {
@@ -592,10 +502,8 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
-  translation -28.3000 0.6 -12.1703
+  translation -28.3 0.6 -12.1703
   rotation 0 1 0 4.025166
   children [
     Shape {
@@ -613,8 +521,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation -29.1877 0.6 -10.8419
   rotation 0 1 0 4.221515
@@ -634,8 +540,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation -29.7991 0.6 -9.3658
   rotation 0 1 0 4.417865
@@ -655,8 +559,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation -30.1108 0.6 -7.7988
   rotation 0 1 0 4.614214
@@ -676,8 +578,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation -30.1108 0.6 7.7988
   rotation 0 1 0 -1.472622
@@ -697,8 +597,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation -29.7991 0.6 9.3658
   rotation 0 1 0 -1.276272
@@ -718,8 +616,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation -29.1877 0.6 10.8419
   rotation 0 1 0 -1.079922
@@ -739,10 +635,8 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
-  translation -28.3000 0.6 12.1703
+  translation -28.3 0.6 12.1703
   rotation 0 1 0 -0.883573
   children [
     Shape {
@@ -760,10 +654,8 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
-  translation -27.1703 0.6 13.3000
+  translation -27.1703 0.6 13.3
   rotation 0 1 0 -0.687223
   children [
     Shape {
@@ -781,8 +673,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation -25.8419 0.6 14.1877
   rotation 0 1 0 -0.490874
@@ -802,8 +692,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation -24.3658 0.6 14.7991
   rotation 0 1 0 -0.294524
@@ -823,8 +711,6 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-
 Solid {
   translation -22.7988 0.6 15.1108
   rotation 0 1 0 -0.098175
@@ -844,11 +730,8 @@ Solid {
     size 1.6602 1.2 0.3
   }
 }
-
-# DYNAMIC OBSTACLES
-
 DEF OBSTACLE_1 Solid {
-  translation -12 0.25 4
+  translation 14.726291087731262 0.8 5.662347190766905
   children [
     Shape {
       appearance PBRAppearance {
@@ -856,18 +739,17 @@ DEF OBSTACLE_1 Solid {
         roughness 0.8
       }
       geometry Box {
-        size 0.5 0.5 0.5
+        size 0.6 1.6 0.6
       }
     }
   ]
   name "obstacle_1"
   boundingObject Box {
-    size 0.5 0.5 0.5
+    size 0.6 1.6 0.6
   }
 }
-
 DEF OBSTACLE_2 Solid {
-  translation 13 0.25 -5
+  translation 5.102047211235508 0.8 4.984641220406687
   children [
     Shape {
       appearance PBRAppearance {
@@ -875,25 +757,24 @@ DEF OBSTACLE_2 Solid {
         roughness 0.8
       }
       geometry Box {
-        size 0.5 0.5 0.5
+        size 0.6 1.6 0.6
       }
     }
   ]
   name "obstacle_2"
   boundingObject Box {
-    size 0.5 0.5 0.5
+    size 0.6 1.6 0.6
   }
 }
-
-# OBSTACLE MANAGER SUPERVISOR
-
+DEF ICE_ROBOT IceResurfacingRobot {
+  translation 0 0 0
+  rotation 0 1 0 0
+}
 Robot {
   name "obstacle_manager"
   controller "obstacle_manager"
   supervisor TRUE
 }
-
-# Center red line
 Solid {
   translation 0 0.012 0
   children [
@@ -909,10 +790,8 @@ Solid {
   ]
   name "center_line"
 }
-
-# Blue lines
 Solid {
-  translation  -9 0.012 0
+  translation -9 0.012 0
   children [
     Shape {
       appearance PBRAppearance {
@@ -926,7 +805,6 @@ Solid {
   ]
   name "blue_line_1"
 }
-
 Solid {
   translation 9 0.012 0
   children [
@@ -942,8 +820,6 @@ Solid {
   ]
   name "blue_line_2"
 }
-
-# Goal lines
 Solid {
   translation 26 0.012 0
   children [
@@ -959,7 +835,6 @@ Solid {
   ]
   name "goal_line_1"
 }
-
 Solid {
   translation -26 0.012 0
   children [
@@ -975,16 +850,10 @@ Solid {
   ]
   name "goal_line_2"
 }
-
-# Center face-off circle
 Solid {
   translation 0 0.017 0
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.85 0.05 0.05
-        roughness 1
-      }
       geometry IndexedLineSet {
         coord Coordinate {
           point [
@@ -1007,18 +876,16 @@ Solid {
           ]
         }
         coordIndex [
-          0 1 2 3 4 5 6 7 8
-          9 10 11 12 13 14 15 0 -1
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+          10, 11, 12, 13, 14, 15, 0, -1
         ]
       }
     }
   ]
   name "center_circle"
 }
-
-# Lighting
 PointLight {
-  location 0 20 0
   intensity 1.5
+  location 0 20 0
   castShadows TRUE
 }
